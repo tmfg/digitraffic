@@ -9,7 +9,7 @@ traffictypes:
   - Rautatieliikenne
 environments:
   - Web
-language: Suomi (FIN), Ruotsi (SWE), Englanti (EN) and more
+language: Suomi (FIN), Ruotsi (SWE), Englanti (EN) ym.
 price: Ilmainen
 download-urls:
   - https://railpulse.ch/fi
