@@ -92,22 +92,23 @@ the future as the amount of distributed data increases.
 ## Snapshots
 
 For paginated APIs, it is also possible to retrieve a snapshot file generated every minute. You can fetch the
-full dataset either by setting the `limit` parameter to `ALL` or by appending /all to the URL. The same
-applies to the Datex II endpoints.
+full dataset either by setting the `limit` parameter to `ALL` or by appending /all to the URL.
 
 Note: If you make a request with `?limit=ALL`, the service will return an HTTP 302 redirect, with the Location
 header pointing directly to the snapshot endpoint `/api/charging-network/v1/locations/statuses/all`. It is
 recommended to use the snapshot endpoint directly, but a request with the limit parameter will also work via
 redirection.
 
+The Datex II endpoints are not paginated and have no `limit` parameter. A Datex II request without query
+parameters returns an HTTP 302 redirect to the snapshot endpoint, for example
+`/api/charging-network/v1/locations/statuses/datex2-3.6/all`.
+
 For example:
 
 * [`/api/charging-network/v1/locations/statuses/all`][afir_api_locations_statuses_all]
 * [`/api/charging-network/v1/locations/statuses?limit=ALL`][afir_api_locations_statuses_limit_all] (redirect)
 * [`/api/charging-network/v1/locations/statuses/datex2-3.6/all`][afir_api_locations_statuses_datex_ii_all]
-* [
-  `/api/charging-network/v1/locations/statuses/datex2-3.6?limit=ALL`][afir_api_locations_statuses_datex_ii_limit_all] (
-  redirect)
+* [`/api/charging-network/v1/locations/statuses/datex2-3.6`][afir_api_locations_statuses_datex_ii] (redirect)
 
 ## Charge Point Operators (CPO)
 
@@ -122,7 +123,16 @@ Location data is provided in GeoJSON format, and for certain operators, also in 
 The location data includes static information about charging points.
 
 [`/api/charging-network/v1/locations`][afir_api_locations] (GeoJSON)\
-[`/api/charging-network/v1/locations/datex2-3.6`][afir_api_locations_datex_ii] (Datex II v3.6)
+[`/api/charging-network/v1/locations/datex2-3.6`][afir_api_locations_datex_ii] (Datex II v3.6)\
+[`/api/charging-network/v1/locations/datex2-3.7`][afir_api_locations_datex_ii_37] (Datex II v3.7)
+
+In Datex II v3.7, each location is one site with one station. OCPI 2.3.0 has no charging station level, so the
+location represents the station (OCPI NAP Data Extension 1.0). The EVSEs of the location are the refill points of
+the station.
+
+Further references for Datex II v3.7 and AFIR:
+* [Datex II v3.7 official documentation][datex2_docs_v37]
+* [EU AFIR Implementing Regulation 2025/655][eu_afir_2025_655]
 
 ## Charging Point Status
 
@@ -132,7 +142,9 @@ The data is available in JSON format and, for certain operators, also in Datex I
 
 [`/api/charging-network/v1/locations/statuses`][afir_api_locations_statuses] (GeoJSON)\
 [`/api/charging-network/v1/locations/statuses/datex2-3.6`][afir_api_locations_statuses_datex_ii] (Datex II
-v3.6)
+v3.6)\
+[`/api/charging-network/v1/locations/statuses/datex2-3.7`][afir_api_locations_statuses_datex_ii_37] (Datex II
+v3.7)
 
 ## Charging Point Tariffs
 
@@ -140,7 +152,18 @@ The tariff API provides information about the pricing of electric vehicle chargi
 how charging is billed: for example, based on time, energy (€/kWh), a fixed session fee, or a combination of
 these.
 
-[`/api/charging-network/v1/tariffs`][afir_api_tariffs] (JSON)
+[`/api/charging-network/v1/tariffs`][afir_api_tariffs] (JSON)\
+[`/api/charging-network/v1/tariffs/datex2-3.7`][afir_api_tariffs_datex_ii_37] (Datex II v3.7)
+
+By default, the APIs return only valid tariffs that are used by a published charging point. Expired tariffs,
+whose validity has ended (`endDateTime`), are included with the parameter `includeExpired=true`. Tariffs that
+no published charging point uses are included with the parameter `includeUnused=true`.
+
+The Datex II model has no separate publication for tariffs. Therefore, in the Datex II v3.7 tariffs, each operator
+has one table with one site and one station without a location (`<country>*<operator>*TARIFFS*SITE` and
+`<country>*<operator>*TARIFFS*STATION`, `numberOfRefillPoints` 0). The station contains all tariffs of the operator
+(`energyRate`, id `<country>*<operator>*<tariff id>`). Charging points in locations refer to these tariffs with
+`energyRateByReference`, and statuses refer to them with `energyRateUpdate.energyRateReference`.
 
 # MQTT WebSocket Interfaces
 
@@ -212,10 +235,15 @@ requires a username and password, you can use the following credentials:
 
 [afir_api_locations_statuses_datex_ii_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6/all
 
-[afir_api_locations_statuses_datex_ii_limit_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6?limit=ALL
 
 
 [afir_api_tariffs]: https://afir.digitraffic.fi/api/charging-network/v1/tariffs
+
+[afir_api_locations_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/locations/datex2-3.7
+
+[afir_api_locations_statuses_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.7
+
+[afir_api_tariffs_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/tariffs/datex2-3.7
 
 [afir_api_locations_statuses_datex_ii]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6
 
@@ -234,3 +262,7 @@ requires a username and password, you can use the following credentials:
 [fintraffic_afir_sv]: https://www.fintraffic.fi/sv/digitalatjanster/afir  "Fintraffic – Alternativa drivmedel (AFIR)"
 
 [fintraffic_afir_en]: https://www.fintraffic.fi/en/digitalservices/afir  "Fintraffic – Alternative Fuels (AFIR)"
+
+[datex2_docs_v37]: https://docs.datex2.eu/v3.7/  "DATEX II v3.7 documentation"
+
+[eu_afir_2025_655]: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202500655  "EU Implementing Regulation 2025/655"

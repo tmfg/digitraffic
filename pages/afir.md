@@ -92,19 +92,23 @@ tulevaisuudessa, kun jaettavan datan määrä lisääntyy.
 ## Koosteet
 
 Sivutettavista rajapinnoista on saatavana myös minuutin välein muodostettavat koosteet. Ne voidaan hakea joko
-antamalla `limit`-parametriksi `ALL` tai lisäämällä urlin perään /all. Sama koskee myös Datex II -rajapintoja.
+antamalla `limit`-parametriksi `ALL` tai lisäämällä urlin perään /all.
 
 Huom! Jos teet pyynnön osoitteeseen `?limit=ALL`, palvelu palauttaa
 HTTP 302 -uudelleenohjauksen (redirect), jonka Location-otsikko osoittaa suoraan snapshot-endpointiin
 `/api/charging-network/v1/locations/statuses/all`. Suositeltavaa on käyttää suoraan snapshot-osoitetta, mutta
 myös limit-parametrilla varustettu pyyntö toimii uudelleenohjauksen kautta.
 
+Datex II -rajapinnoissa ei ole sivutusta eikä `limit`-parametria. Datex II -pyyntö ilman kyselyparametreja
+palauttaa HTTP 302 -uudelleenohjauksen koosteeseen, esimerkiksi
+`/api/charging-network/v1/locations/statuses/datex2-3.6/all`.
+
 Esim.
 
 * [`/api/charging-network/v1/locations/statuses/all`][afir_api_locations_statuses_all]
 * [`/api/charging-network/v1/locations/statuses?limit=ALL`][afir_api_locations_statuses_limit_all] (redirect)
 * [`/api/charging-network/v1/locations/statuses/datex2-3.6/all`][afir_api_locations_statuses_datex_ii_all]
-* [`/api/charging-network/v1/locations/statuses/datex2-3.6?limit=ALL`][afir_api_locations_statuses_datex_ii_limit_all] (redirect)
+* [`/api/charging-network/v1/locations/statuses/datex2-3.6`][afir_api_locations_statuses_datex_ii] (redirect)
   
 ## Latauspisteoperaattorit (CPO)
 
@@ -120,7 +124,16 @@ Sijainnit jaetaan GeoJSON-muodossa ja lisäksi tiettyjen operaattoreiden tiedot 
 Sijaintitiedot sisältävät latauspisteiden staattiset tiedot.
 
 [`/api/charging-network/v1/locations`][afir_api_locations] (GeoJSON)\
-[`/api/charging-network/v1/locations/datex2-3.6`][afir_api_locations_datex_ii] (Datex II v3.6)
+[`/api/charging-network/v1/locations/datex2-3.6`][afir_api_locations_datex_ii] (Datex II v3.6)\
+[`/api/charging-network/v1/locations/datex2-3.7`][afir_api_locations_datex_ii_37] (Datex II v3.7)
+
+Datex II v3.7 -muodossa jokainen sijainti on yksi site, jossa on yksi station. OCPI 2.3.0 -rajapinnassa ei ole
+latausaseman tasoa, joten sijainti kuvaa latausasemaa (OCPI NAP Data Extension 1.0). Sijainnin EVSE-laitteet ovat
+aseman latauspisteitä (refill point).
+
+Lisätietoa Datex II v3.7 ja AFIR-määrityksestä:
+* [Datex II v3.7 virallinen dokumentaatio][datex2_docs_v37]
+* [EU AFIR-asetuksen täytäntöönpanoasetus 2025/655][eu_afir_2025_655]
 
 ## Latauspisteiden statukset
 
@@ -132,7 +145,9 @@ Tiedot ovat saatavilla JSON-muodossa sekä Datex II v3.6. -muodossa tietyiltä o
 
 [`/api/charging-network/v1/locations/statuses`][afir_api_locations_statuses] (GeoJSON)\
 [`/api/charging-network/v1/locations/statuses/datex2-3.6`][afir_api_locations_statuses_datex_ii] (Datex II
-v3.6)
+v3.6)\
+[`/api/charging-network/v1/locations/statuses/datex2-3.7`][afir_api_locations_statuses_datex_ii_37] (Datex II
+v3.7)
 
 ## Latauspisteiden tariffit
 
@@ -140,7 +155,19 @@ Tariffi-rajapinta tarjoaa tiedot sähköautojen latauspisteiden hinnoittelusta. 
 latauksesta veloitetaan: esimerkiksi aikaperusteisesti, energiapohjaisesti (€/kWh), kertamaksuna tai
 yhdistelmänä näistä.
 
-[`/api/charging-network/v1/tariffs`][afir_api_tariffs] (JSON)
+[`/api/charging-network/v1/tariffs`][afir_api_tariffs] (JSON)\
+[`/api/charging-network/v1/tariffs/datex2-3.7`][afir_api_tariffs_datex_ii_37] (Datex II v3.7)
+
+Rajapinnat palauttavat oletuksena vain voimassa olevat tariffit, joita jokin julkaistu latauspiste käyttää.
+Vanhentuneet tariffit, joiden voimassaolo on päättynyt (`endDateTime`), saa mukaan parametrilla
+`includeExpired=true`. Tariffit, joita mikään julkaistu latauspiste ei käytä, saa mukaan parametrilla
+`includeUnused=true`.
+
+Datex II -mallissa ei ole omaa julkaisua tariffeille. Siksi jokaisella operaattorilla on Datex II v3.7 -tariffeissa
+yksi taulu, jossa on yksi site ja yksi station ilman sijaintia (`<maa>*<operaattori>*TARIFFS*SITE` ja
+`<maa>*<operaattori>*TARIFFS*STATION`, `numberOfRefillPoints` 0). Station sisältää kaikki operaattorin tariffit
+(`energyRate`, tunniste `<maa>*<operaattori>*<tariffin id>`). Sijaintien latauspisteet viittaavat näihin
+tariffeihin (`energyRateByReference`) ja statuksissa viite on `energyRateUpdate.energyRateReference`.
 
 # MQTT WebSocket -rajapinnat
 
@@ -214,10 +241,15 @@ vaatii käyttäjän ja salasanan, voit käyttää seuraavaa tunnusta ja salasana
 
 [afir_api_locations_statuses_datex_ii_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6/all
 
-[afir_api_locations_statuses_datex_ii_limit_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6?limit=ALL
 
 
 [afir_api_tariffs]: https://afir.digitraffic.fi/api/charging-network/v1/tariffs
+
+[afir_api_locations_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/locations/datex2-3.7
+
+[afir_api_locations_statuses_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.7
+
+[afir_api_tariffs_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/tariffs/datex2-3.7
 
 [afir_api_locations_statuses_datex_ii]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6
 
@@ -236,3 +268,7 @@ vaatii käyttäjän ja salasanan, voit käyttää seuraavaa tunnusta ja salasana
 [fintraffic_afir_sv]: https://www.fintraffic.fi/sv/digitalatjanster/afir  "Fintraffic – Alternativa drivmedel (AFIR)"
 
 [fintraffic_afir_en]: https://www.fintraffic.fi/en/digitalservices/afir  "Fintraffic – Alternative Fuels (AFIR)"
+
+[datex2_docs_v37]: https://docs.datex2.eu/v3.7/  "DATEX II v3.7 documentation"
+
+[eu_afir_2025_655]: https://eur-lex.europa.eu/legal-content/FI/TXT/HTML/?uri=OJ%3AL_202500655  "EU Implementing Regulation 2025/655"
