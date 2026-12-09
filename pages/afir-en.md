@@ -119,11 +119,10 @@ This API provides information about the operators available in the service.
 
 ## Charging Point Locations
 
-Location data is provided in GeoJSON format, and for certain operators, also in Datex II v3.6 format.
+Location data is provided in GeoJSON and Datex II v3.7 formats.
 The location data includes static information about charging points.
 
 [`/api/charging-network/v1/locations`][afir_api_locations] (GeoJSON)\
-[`/api/charging-network/v1/locations/datex2-3.6`][afir_api_locations_datex_ii] (Datex II v3.6)\
 [`/api/charging-network/v1/locations/datex2-3.7`][afir_api_locations_datex_ii_37] (Datex II v3.7)
 
 In Datex II v3.7, each location is one site with one station. OCPI 2.3.0 has no charging station level, so the
@@ -138,11 +137,9 @@ Further references for Datex II v3.7 and AFIR:
 
 Status information for EVSE devices (Electric Vehicle Supply Equipment) provides real-time details about
 availability and reservations of the charging equipment.
-The data is available in JSON format and, for certain operators, also in Datex II v3.6 format.
+The data is available in JSON and Datex II v3.7 formats.
 
 [`/api/charging-network/v1/locations/statuses`][afir_api_locations_statuses] (GeoJSON)\
-[`/api/charging-network/v1/locations/statuses/datex2-3.6`][afir_api_locations_statuses_datex_ii] (Datex II
-v3.6)\
 [`/api/charging-network/v1/locations/statuses/datex2-3.7`][afir_api_locations_statuses_datex_ii_37] (Datex II
 v3.7)
 
@@ -155,9 +152,9 @@ these.
 [`/api/charging-network/v1/tariffs`][afir_api_tariffs] (JSON)\
 [`/api/charging-network/v1/tariffs/datex2-3.7`][afir_api_tariffs_datex_ii_37] (Datex II v3.7)
 
-By default, the APIs return only valid tariffs that are used by a published charging point. Expired tariffs,
-whose validity has ended (`endDateTime`), are included with the parameter `includeExpired=true`. Tariffs that
-no published charging point uses are included with the parameter `includeUnused=true`.
+By default, the APIs return only tariffs that have not expired and are used by a published charging point.
+Expired tariffs, whose validity has ended (`endDateTime`), are included with the parameter `includeExpired=true`.
+Tariffs that no published charging point uses are included with the parameter `includeUnused=true`.
 
 The Datex II model has no separate publication for tariffs. Therefore, in the Datex II v3.7 tariffs, each operator
 has one table with one site and one station without a location (`<country>*<operator>*TARIFFS*SITE` and
@@ -213,8 +210,8 @@ The topic indicates which EVSE device’s status the message refers to.
 ## MQTT user
 
 MQTT messages can be listened to anonymously without a user, but if your MQTT software for some reason
-requires a username and password, you can use the following credentials:
-**Username** : digitraffic
+requires a username and password, you can use the following credentials:\
+**Username** : digitraffic\
 **Password** : digitrafficPassword
 
 [swagger_afir_test]: https://afir-test.digitraffic.fi/swagger/  "AFIR test Swagger UI"
@@ -224,8 +221,6 @@ requires a username and password, you can use the following credentials:
 [afir_api_operators]: https://afir.digitraffic.fi/api/charging-network/v1/operators
 
 [afir_api_locations]: https://afir.digitraffic.fi/api/charging-network/v1/locations
-
-[afir_api_locations_datex_ii]: https://afir.digitraffic.fi/api/charging-network/v1/locations/datex2-3.6
 
 [afir_api_locations_statuses]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses
 
@@ -244,8 +239,6 @@ requires a username and password, you can use the following credentials:
 [afir_api_locations_statuses_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.7
 
 [afir_api_tariffs_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/tariffs/datex2-3.7
-
-[afir_api_locations_statuses_datex_ii]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6
 
 [mqtt_example]: /tuki/script-mqtt/ "MQTT examples"
 

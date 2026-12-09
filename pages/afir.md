@@ -120,11 +120,10 @@ Rajapinta tarjoaa palvelusta löytyvien operaattorien tiedot.
 
 ## Latauspisteiden sijainnit
 
-Sijainnit jaetaan GeoJSON-muodossa ja lisäksi tiettyjen operaattoreiden tiedot myös Datex II v3.6-muodossa.
+Sijainnit jaetaan GeoJSON- ja Datex II v3.7 -muodossa.
 Sijaintitiedot sisältävät latauspisteiden staattiset tiedot.
 
 [`/api/charging-network/v1/locations`][afir_api_locations] (GeoJSON)\
-[`/api/charging-network/v1/locations/datex2-3.6`][afir_api_locations_datex_ii] (Datex II v3.6)\
 [`/api/charging-network/v1/locations/datex2-3.7`][afir_api_locations_datex_ii_37] (Datex II v3.7)
 
 Datex II v3.7 -muodossa jokainen sijainti on yksi site, jossa on yksi station. OCPI 2.3.0 -rajapinnassa ei ole
@@ -141,11 +140,9 @@ Latauspisteeseen liittyvien EVSE-laitteiden (Electric Vehicle Supply Equipment) 
 reaaliaikaisen
 tiedon
 latauspisteen käytettävyydestä ja varaustilanteesta.
-Tiedot ovat saatavilla JSON-muodossa sekä Datex II v3.6. -muodossa tietyiltä operaattoreilta.
+Tiedot ovat saatavilla JSON- ja Datex II v3.7 -muodossa.
 
 [`/api/charging-network/v1/locations/statuses`][afir_api_locations_statuses] (GeoJSON)\
-[`/api/charging-network/v1/locations/statuses/datex2-3.6`][afir_api_locations_statuses_datex_ii] (Datex II
-v3.6)\
 [`/api/charging-network/v1/locations/statuses/datex2-3.7`][afir_api_locations_statuses_datex_ii_37] (Datex II
 v3.7)
 
@@ -158,7 +155,7 @@ yhdistelmänä näistä.
 [`/api/charging-network/v1/tariffs`][afir_api_tariffs] (JSON)\
 [`/api/charging-network/v1/tariffs/datex2-3.7`][afir_api_tariffs_datex_ii_37] (Datex II v3.7)
 
-Rajapinnat palauttavat oletuksena vain voimassa olevat tariffit, joita jokin julkaistu latauspiste käyttää.
+Rajapinnat palauttavat oletuksena vain vanhentumattomat tariffit, joita jokin julkaistu latauspiste käyttää.
 Vanhentuneet tariffit, joiden voimassaolo on päättynyt (`endDateTime`), saa mukaan parametrilla
 `includeExpired=true`. Tariffit, joita mikään julkaistu latauspiste ei käytä, saa mukaan parametrilla
 `includeUnused=true`.
@@ -218,9 +215,9 @@ Viestin aihe (topic) kertoo aina, minkä latauslaitteen statuksesta on kyse.
 
 ## MQTT-käyttäjä
 
-MQTT-viestejä voi kuunnella anonyymisti ilman käyttäjää, mutta käyttämäsi MQTT-ohjelmisto jostain syystä
-vaatii käyttäjän ja salasanan, voit käyttää seuraavaa tunnusta ja salasanaa:
-**Tunnus** : digitraffic
+MQTT-viestejä voi kuunnella anonyymisti ilman käyttäjää, mutta jos käyttämäsi MQTT-ohjelmisto jostain syystä
+vaatii käyttäjän ja salasanan, voit käyttää seuraavaa tunnusta ja salasanaa:\
+**Tunnus** : digitraffic\
 **Salasana** : digitrafficPassword
 
 [swagger_afir_test]: https://afir-test.digitraffic.fi/swagger/  "AFIR test Swagger UI"
@@ -230,8 +227,6 @@ vaatii käyttäjän ja salasanan, voit käyttää seuraavaa tunnusta ja salasana
 [afir_api_operators]: https://afir.digitraffic.fi/api/charging-network/v1/operators
 
 [afir_api_locations]: https://afir.digitraffic.fi/api/charging-network/v1/locations
-
-[afir_api_locations_datex_ii]: https://afir.digitraffic.fi/api/charging-network/v1/locations/datex2-3.6
 
 [afir_api_locations_statuses]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses
 
@@ -250,8 +245,6 @@ vaatii käyttäjän ja salasanan, voit käyttää seuraavaa tunnusta ja salasana
 [afir_api_locations_statuses_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.7
 
 [afir_api_tariffs_datex_ii_37]: https://afir.digitraffic.fi/api/charging-network/v1/tariffs/datex2-3.7
-
-[afir_api_locations_statuses_datex_ii]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6
 
 [mqtt_example]: /tuki/script-mqtt/ "MQTT esimerkkejä"
 
