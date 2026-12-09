@@ -46,3 +46,6 @@ Väylävirasto on päättänyt rajoittaa tiettyjen rataverkon infratietojen jake
 **Raiteet:**
 - Tieto raiteen taitepisteistä (pystygeometria) poistuu
 - Tieto raiteen käyttötarkoituksesta poistuu
+
+**Tasoristeykset:**
+- Tieto tasoristeysten varoituslaitoksista on poistunut

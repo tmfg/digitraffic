@@ -46,3 +46,6 @@ The Finnish Transport Infrastructure Agency has decided to restrict the distribu
 **Tracks:**
 - Information about track inflection points (vertical geometry) will be removed
 - Information about track usage purpose will be removed
+
+**Level crossings:**
+- Information about level crossing warning devices has been removed
