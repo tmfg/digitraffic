@@ -101,14 +101,14 @@ redirection.
 
 The Datex II endpoints are not paginated and have no `limit` parameter. A Datex II request without query
 parameters returns an HTTP 302 redirect to the snapshot endpoint, for example
-`/api/charging-network/v1/locations/statuses/datex2-3.6/all`.
+`/api/charging-network/v1/locations/statuses/datex2-3.7/all`.
 
 For example:
 
 * [`/api/charging-network/v1/locations/statuses/all`][afir_api_locations_statuses_all]
 * [`/api/charging-network/v1/locations/statuses?limit=ALL`][afir_api_locations_statuses_limit_all] (redirect)
-* [`/api/charging-network/v1/locations/statuses/datex2-3.6/all`][afir_api_locations_statuses_datex_ii_all]
-* [`/api/charging-network/v1/locations/statuses/datex2-3.6`][afir_api_locations_statuses_datex_ii] (redirect)
+* [`/api/charging-network/v1/locations/statuses/datex2-3.7/all`][afir_api_locations_statuses_datex_ii_37_all]
+* [`/api/charging-network/v1/locations/statuses/datex2-3.7`][afir_api_locations_statuses_datex_ii_37] (redirect)
 
 ## Charge Point Operators (CPO)
 
@@ -233,7 +233,7 @@ requires a username and password, you can use the following credentials:
 
 [afir_api_locations_statuses_limit_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses?limit=ALL
 
-[afir_api_locations_statuses_datex_ii_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6/all
+[afir_api_locations_statuses_datex_ii_37_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.7/all
 
 
 

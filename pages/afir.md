@@ -101,14 +101,14 @@ myös limit-parametrilla varustettu pyyntö toimii uudelleenohjauksen kautta.
 
 Datex II -rajapinnoissa ei ole sivutusta eikä `limit`-parametria. Datex II -pyyntö ilman kyselyparametreja
 palauttaa HTTP 302 -uudelleenohjauksen koosteeseen, esimerkiksi
-`/api/charging-network/v1/locations/statuses/datex2-3.6/all`.
+`/api/charging-network/v1/locations/statuses/datex2-3.7/all`.
 
 Esim.
 
 * [`/api/charging-network/v1/locations/statuses/all`][afir_api_locations_statuses_all]
 * [`/api/charging-network/v1/locations/statuses?limit=ALL`][afir_api_locations_statuses_limit_all] (redirect)
-* [`/api/charging-network/v1/locations/statuses/datex2-3.6/all`][afir_api_locations_statuses_datex_ii_all]
-* [`/api/charging-network/v1/locations/statuses/datex2-3.6`][afir_api_locations_statuses_datex_ii] (redirect)
+* [`/api/charging-network/v1/locations/statuses/datex2-3.7/all`][afir_api_locations_statuses_datex_ii_37_all]
+* [`/api/charging-network/v1/locations/statuses/datex2-3.7`][afir_api_locations_statuses_datex_ii_37] (redirect)
   
 ## Latauspisteoperaattorit (CPO)
 
@@ -239,7 +239,7 @@ vaatii käyttäjän ja salasanan, voit käyttää seuraavaa tunnusta ja salasana
 
 [afir_api_locations_statuses_limit_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses?limit=ALL
 
-[afir_api_locations_statuses_datex_ii_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.6/all
+[afir_api_locations_statuses_datex_ii_37_all]: https://afir.digitraffic.fi/api/charging-network/v1/locations/statuses/datex2-3.7/all
 
 
 
