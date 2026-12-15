@@ -6,3 +6,7 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7       # Wait 7 days for any update
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
