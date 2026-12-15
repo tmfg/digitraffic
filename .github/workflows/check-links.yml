@@ -17,6 +17,8 @@ jobs:
           recurse: true
           markdown: true
           retry: true
+          # sky.fintraffic.fi returns 403 to GitHub Actions, though it opens in a browser.
+          # The marine SSE measurements endpoint is retired.
           # YAML multiline without linebreaks
           linksToSkip: >-  
             https://jsfiddle.net, 
@@ -32,7 +34,9 @@ jobs:
             https://www.instagram.com/fintraffic_stories_fi,
             https://liipi.hsl.fi/hubs,
             https://www.gnu.org/software/wget/,
-            https://liikenne.palautevayla.fi/feedback
+            https://liikenne.palautevayla.fi/feedback,
+            https://sky.fintraffic.fi/,
+            https://meri.digitraffic.fi/api/sse/v1/measurements
       - name: Notify Slack
         if: failure()
         uses: tmfg/digitraffic-actions@4cdf78c4e7d654eaa1d8a6677bb7ea00d1bf1ca9 # slack-notify/v1
