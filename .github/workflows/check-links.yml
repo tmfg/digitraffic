@@ -7,36 +7,21 @@ jobs:
   linkinator:
     runs-on: ubuntu-26.04
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Link checking
         id: link_check
         uses: JustinBeckwith/linkinator-action@12f7a61a56e5e75d659f0dfd6357e2d852ede281 # v2.5.0
         with:
+          config: linkinator.config.mjs
           paths: https://www.digitraffic.fi
+          # The action's own defaults override linkinator.config.mjs, so these must match it.
           concurrency: 1
           timeout: 10000
           recurse: true
           markdown: true
           retry: true
-          # sky.fintraffic.fi returns 403 to GitHub Actions, though it opens in a browser.
-          # The marine SSE measurements endpoint is retired.
-          # YAML multiline without linebreaks
-          linksToSkip: >-  
-            https://jsfiddle.net, 
-            ^https://www.digitraffic.fi/tiedotteet/(2017|2018|2019|2020|2021|2022)/, 
-            ^https://www.digitraffic.fi/en/news/(2017|2018|2019|2020|2021|2022)/, 
-            https://maanpuolustus.net, 
-            https://digitransit.fi, 
-            https://status-test.digitraffic.fi, 
-            https://status-test.digitraffic.fi/, 
-            https://status.digitraffic.fi/api/, 
-            https://rata.digitraffic.fi/vuosisuunnitelmat/, 
-            https://www.facebook.com/FintrafficFI, 
-            https://www.instagram.com/fintraffic_stories_fi,
-            https://liipi.hsl.fi/hubs,
-            https://www.gnu.org/software/wget/,
-            https://liikenne.palautevayla.fi/feedback,
-            https://sky.fintraffic.fi/,
-            https://meri.digitraffic.fi/api/sse/v1/measurements
+          retryErrors: true
       - name: Notify Slack
         if: failure()
         uses: tmfg/digitraffic-actions@4cdf78c4e7d654eaa1d8a6677bb7ea00d1bf1ca9 # slack-notify/v1

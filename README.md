@@ -40,6 +40,19 @@ Or with scripts: `./build-and-run-in-docker.sh` that uses
     pnpm run format:package-json":  Sort package.json
 
 
+# Check links
+
+The [Check links](.github/workflows/check-links.yml) workflow checks the links on
+https://www.digitraffic.fi every day. To run the same check locally:
+
+    pnpm run check-links
+
+The settings and the list of skipped links, with reasons, are in
+[linkinator.config.mjs](linkinator.config.mjs). The workflow uses the same
+file, but `concurrency`, `timeout`, `recurse`, `markdown`, `retry` and
+`retryErrors` must also be set in the workflow, because the action's own
+defaults would override the file.
+
 ## Update deps
 
 ### Update dependencies for page scripts

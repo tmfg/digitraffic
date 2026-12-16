@@ -15,7 +15,7 @@ language: Suomi (FIN), Ruotsi (SWE), Englanti (EN) ym.
 price: Ilmainen mainoksilla, valinnainen premium-tilaus
 download-urls:
   - https://cargalive.app/fi
-  - https://apps.apple.com/app/id6800648083
+  - https://apps.apple.com/fi/app/cargalive-ev-charging-map/id6800648083
   - https://cargalive.app/fi/beta
 ---
 

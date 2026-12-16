@@ -12,6 +12,7 @@
     "build:tsc": "tsc",
     "build-and-install": "pnpm clean && pnpm build && pnpm install-all",
     "bundle": "esbuild --bundle src/assets.js --outfile=js/bundle.js --format=iife && esbuild --bundle src/assets.js --minify --outfile=js/bundle.min.js --format=iife && mv js/bundle.css _scss/bundle.scss && rm js/bundle.min.css",
+    "check-links": "linkinator https://www.digitraffic.fi --config linkinator.config.mjs",
     "clean": "rimraf dist",
     "copy-fonts": "mkdir -p css/public-sans && cp node_modules/@fontsource/public-sans/files/public-sans-latin-* css/public-sans/ && rm css/public-sans/*-ext-*",
     "copy-fonts-css": "cp node_modules/@fontsource/public-sans/latin.css _scss/public-sans-latin.scss && cp node_modules/@fontsource/public-sans/latin-italic.css _scss/public-sans-latin-italic.scss",
@@ -52,6 +53,7 @@
     "@types/jquery": "4.0.1",
     "esbuild": "0.28.2",
     "lefthook": "2.1.12",
+    "linkinator": "8.1.0",
     "rimraf": "6.1.3",
     "sort-package-json": "4.0.0",
     "typescript": "7.0.2"

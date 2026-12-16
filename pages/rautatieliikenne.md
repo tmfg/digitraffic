@@ -710,7 +710,7 @@ URL:
 Esimerkkejä:
 
 - [/live-trains/station/HKI?minutes_before_departure=15&minutes_after_departure=15&minutes_before_arrival=15&minutes_after_arrival=15](https://rata.digitraffic.fi/api/v1/live-trains/station/HKI?minutes_before_departure=15&minutes_after_departure=15&minutes_before_arrival=15&minutes_after_arrival=15)
-- [/live-trains/station/HKI?minutes_before_departure=15&minutes_after_departure=15&minutes_before_arrival=15&minutes_after_arrival=15&train_categories=Commuter](https://rata.digitraffic.fi/api/v1//live-trains/station/HKI?minutes_before_departure=15&minutes_after_departure=15&minutes_before_arrival=15&minutes_after_arrival=15&train_categories=Commuter)
+- [/live-trains/station/HKI?minutes_before_departure=15&minutes_after_departure=15&minutes_before_arrival=15&minutes_after_arrival=15&train_categories=Commuter](https://rata.digitraffic.fi/api/v1/live-trains/station/HKI?minutes_before_departure=15&minutes_after_departure=15&minutes_before_arrival=15&minutes_after_arrival=15&train_categories=Commuter)
 
 ![warning]({{ site.baseurl }}{{ "/img/rata/warn.png" }}) Aikaväliä rajoittavia
 parametrejä käytettäessä on kaikille niistä annettava arvo, jotta rajoitus
@@ -1683,7 +1683,7 @@ Palauttaa
 URL: `/passenger-information/updater-after/{date}`
 
 Esimerkki:
-[/passenger-information/updated-after/2023-09-01T12:00?only_active=false](https://rata.digitraffic.fi/api/v1/passenger-information/updated-after/2023-09-01T12:00?only_active=false)
+`/passenger-information/updated-after/2023-09-01T12:00?only_active=false`
 
 **Kuvaus**
 
@@ -2768,7 +2768,7 @@ vastauksesta pois junat, jotka eivät ole päivittyneet sitten `version`
 määrittelemän versionumeron.
 
 Esimerkiksi kysely
-[/live-trains/station/HKI?arrived_trains=5](https://rata.digitraffic.fi/api/v1//live-trains/station/HKI?arrived_trains=5)
+[/live-trains/station/HKI?arrived_trains=5](https://rata.digitraffic.fi/api/v1/live-trains/station/HKI?arrived_trains=5)
 saattaisi palauttaa seuraavan vastauksen:
 
 ```
