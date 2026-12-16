@@ -32,7 +32,10 @@ export default {
     "https://sky.fintraffic.fi/",
     // Retired endpoint.
     "https://meri.digitraffic.fi/api/sse/v1/measurements",
-    // Deprecated forecasts APIs (sunset 2026-11-03). They can be removed at any time.
-    "^https://tie\\.digitraffic\\.fi/api/weather/v1/forecast-sections(-simple)?/([^/?]+/)?forecasts",
+    // Deprecated APIs (see /tuki/rajapintojen-muutokset/). They can be removed at any time.
+    "^https://tie\\.digitraffic\\.fi/api/weather/v1/",
+    "^https://tie\\.digitraffic\\.fi/api/traffic-message/v1/",
+    "^https://tie\\.digitraffic\\.fi/api/traffic-message/v2/.*datex2-2\\.2\\.3\\.xml",
+    "^https://meri\\.digitraffic\\.fi/api/port-call/v1/",
   ],
 };
