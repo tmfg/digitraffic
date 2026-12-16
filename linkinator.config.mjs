@@ -13,7 +13,7 @@ export default {
     "^https://www.digitraffic.fi/en/news/(2017|2018|2019|2020|2021|2022)/",
     // In the footer. Works locally; the reason for skipping is not recorded.
     "https://digitransit.fi",
-    // Test environment in the 2024-03-08 cState post. The host does not resolve in public DNS.
+    // Test environment in the 2024-03-08 cState post. It no longer exists (the host does not resolve in public DNS).
     "https://status-test.digitraffic.fi",
     // API base path in statuspage posts. Returns 404 on its own.
     "https://status.digitraffic.fi/api/",
