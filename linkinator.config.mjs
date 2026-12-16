@@ -13,7 +13,7 @@ export default {
     "^https://www.digitraffic.fi/en/news/(2017|2018|2019|2020|2021|2022)/",
     // In the footer. Works locally; the reason for skipping is not recorded.
     "https://digitransit.fi",
-    // Test environment in the 2024-03-08 cState post. It no longer exists (the host does not resolve in public DNS).
+    // Old test page of the status service. It no longer exists. Linked from the 2024-03-08 post.
     "https://status-test.digitraffic.fi",
     // API base path in statuspage posts. Returns 404 on its own.
     "https://status.digitraffic.fi/api/",
@@ -22,11 +22,11 @@ export default {
     // Social media links in the footer. Facebook works locally; Instagram redirects to a login page.
     "https://www.facebook.com/FintrafficFI",
     "https://www.instagram.com/fintraffic_stories_fi",
-    // In the Liipi development pages. The host does not resolve in public DNS.
+    // No longer exists. Linked from the Liipi development pages.
     "https://liipi.hsl.fi/hubs",
     // In the Wget section of the instructions page. gnu.org has answered 403 to automated requests, though it opens in a browser.
     "https://www.gnu.org/software/wget/",
-    // In the Open311 development pages. The host does not resolve in public DNS.
+    // No longer exists. Linked from the Open311 development pages.
     "https://liikenne.palautevayla.fi/feedback",
     // Returns 403 to GitHub Actions, but opens in a browser and locally.
     "https://sky.fintraffic.fi/",
