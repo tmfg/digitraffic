@@ -32,5 +32,7 @@ export default {
     "https://sky.fintraffic.fi/",
     // Retired endpoint.
     "https://meri.digitraffic.fi/api/sse/v1/measurements",
+    // Deprecated forecasts APIs (sunset 2026-11-03). They can be removed at any time.
+    "^https://tie\\.digitraffic\\.fi/api/weather/v1/forecast-sections(-simple)?/([^/?]+/)?forecasts",
   ],
 };
