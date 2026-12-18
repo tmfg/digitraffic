@@ -30,9 +30,6 @@ Agency's data sources. Currently open data API provides following information:
 
 - Winter navigation assistance data from the IBNet system
 
-- Sea state estimation data from TLSC-system, that analyzes data send by smart
-  AtoN buoy sites
-
 - Aton faults
 
 - Related metadata
@@ -102,18 +99,6 @@ target="_blank"}
 
 [`https://meri.digitraffic.fi/api/winter-navigation/v2/vessels`](https://meri.digitraffic.fi/api/winter-navigation/v2/vessels){:
 target="_blank"}
-
-### Sea state estimation (SSE)
-
-Data + metadata:
-
-[`https://meri.digitraffic.fi/api/sse/v1/measurements`](https://meri.digitraffic.fi/api/sse/v1/measurements){:
-target="_blank"}
-
-Sea state estimation data is fetched from TLSC-server, that gathers and analyzes
-data send by AtoN sites.
-
-Data is updated every 30 minutes.
 
 ### Aton faults
 
@@ -214,37 +199,6 @@ See also AIS data field descriptions in Swagger:
     "heading":325,
     "lon":20.345818,
     "lat":60.03802
-}
-```
-
-#### SSE topics
-
-Topics are constructed like this:
-
-- `sse-v2/status`
-- `sse-v2/site/<site-id>`
-
-#### Examples of tracking SSE-data
-
-```
-sse-v2/#                       # Tracking all data
-sse-v2/status                  # Tracking status messages
-sse-v2/site/+                  # Tracking all sites data
-sse-v2/site/<site-id>          # Tracking single site data
-```
-
-#### SSE-data -message
-
-```
-{
-    "timestamp":1668085252,
-    "seaState":"CALM",
-    "trend":"NO_CHANGE",
-    "windWaveDir":175,
-    "confidence":"GOOD",
-    "heelAngle":3,
-    "lightStatus":"OFF",
-    "temperature":10
 }
 ```
 

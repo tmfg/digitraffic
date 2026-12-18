@@ -33,8 +33,6 @@ tällä hetkellä:
 
 - Talvimerenkulun avustustiedot IBNet-järjestelmästä
 
-- Meren tilan arviointi dataa älypoijuilta
-
 - Turvalaiteviat
 
 - Näihin liittyvät metatiedot
@@ -106,18 +104,6 @@ target="_blank"}
 
 [`https://meri.digitraffic.fi/api/winter-navigation/v2/vessels`](https://meri.digitraffic.fi/api/winter-navigation/v2/vessels){:
 target="_blank"}
-
-### Meren tilan arviointi (SSE)
-
-Data + metadata:
-
-[`https://meri.digitraffic.fi/api/sse/v1/measurements`](https://meri.digitraffic.fi/api/sse/v1/measurements){:
-target="_blank"}
-
-Meren tilan arviointi -data haetaan TLSC-järjestelmästä, joka kerää ja analysoi
-älypoijujen lähettämää dataa julkaistavaan muotoon.
-
-Data päivitetään 30 minuutin välein.
 
 ### Turvalaiteviat
 
@@ -220,37 +206,6 @@ Ks. AIS-datan kenttien kuvaukset Swaggerista:
     "heading":325,
     "lon":20.345818,
     "lat":60.03802
-}
-```
-
-#### SSE topicit
-
-Topicit ovat seuraavanlaista muotoa:
-
-- `sse-v2/status`
-- `sse-v2/site/<site-id>`
-
-#### Esimerkkejä SSE-viestitilauksista
-
-```
-sse-v2/#                       # Kaiken mahdollisen datan tilaaminen
-sse-v2/status                  # Status viestien tilaaminen
-sse-v2/site/+                  # Kaikkien asemien datan tilaaminen
-sse-v2/site/<site-id>          # Yhden aseman datan tilaaminen
-```
-
-#### SSE-data -viesti
-
-```
-{
-    "timestamp":1668085252,
-    "seaState":"CALM",
-    "trend":"NO_CHANGE",
-    "windWaveDir":175,
-    "confidence":"GOOD",
-    "heelAngle":3,
-    "lightStatus":"OFF",
-    "temperature":10
 }
 ```
 
